@@ -1,0 +1,1 @@
+import { Component } from '@angular/core';import { RouterLink } from '@angular/router';@Component({standalone:true,imports:[RouterLink],template:`<section class="page-hero"><div class="container narrow"><h1>Something Went Wrong</h1><p class="lead">Please return to the homepage.</p><a class="btn btn-primary" routerLink="/">Back to Home ↗</a></div></section>`})export class Page {}
