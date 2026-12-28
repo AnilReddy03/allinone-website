@@ -40,7 +40,7 @@ The application includes a guided AllInOne voice assistant. On each fresh applic
 
 - Use Node.js `22.22.3` or newer (required by the Angular 22.3 toolchain in this project).
 - Run `npm ci`.
-- Start the sibling Java API first (instructions in the workspace-level `README.md`), then run `npm start`.
+- Start the sibling Java API first (instructions in [`WORKSPACE-README.md`](WORKSPACE-README.md)), then run `npm start`.
 - Open the site in a supported browser such as current Chrome and grant microphone permission when prompted. Microphone access requires localhost or HTTPS.
 
 ### Current data limitation

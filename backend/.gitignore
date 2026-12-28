@@ -1,0 +1,14 @@
+# Environment and credential files
+/.env
+/.env.*
+!/.env.example
+/secrets/
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+
+# Maven output
+/target/
+/data/

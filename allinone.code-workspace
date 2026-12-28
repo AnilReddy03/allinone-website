@@ -1,0 +1,17 @@
+{
+  "folders": [
+    { "name": "AllInOne Angular UI", "path": "." },
+    { "name": "AllInOne Spring Boot API", "path": "backend" }
+  ],
+  "settings": {
+    "java.configuration.updateBuildConfiguration": "automatic",
+    "java.compile.nullAnalysis.mode": "automatic"
+  },
+  "extensions": {
+    "recommendations": [
+      "vscjava.vscode-java-pack",
+      "vmware.vscode-spring-boot",
+      "vscjava.vscode-maven"
+    ]
+  }
+}
