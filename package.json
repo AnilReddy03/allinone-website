@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "start": "ng serve",
+    "start": "ng serve --proxy-config proxy.conf.json",
     "build": "ng build --configuration production",
     "build:dev": "ng build --configuration development"
   },
@@ -22,5 +22,8 @@
     "@angular/cli": "^22.3.2",
     "@angular/compiler-cli": "^22.3.0",
     "typescript": "~6.0.2"
+  },
+  "engines": {
+    "node": ">=22.22.3"
   }
 }
