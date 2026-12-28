@@ -3,9 +3,10 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "start": "ng serve --proxy-config proxy.conf.json",
-    "build": "ng build --configuration production",
-    "build:dev": "ng build --configuration development"
+    "start": "node scripts/configure-api-base-url.mjs && ng serve --proxy-config proxy.conf.json",
+    "build": "node scripts/configure-api-base-url.mjs && ng build --configuration production",
+    "build:dev": "node scripts/configure-api-base-url.mjs && ng build --configuration development",
+    "build:vercel": "node scripts/configure-api-base-url.mjs --required && ng build --configuration production"
   },
   "dependencies": {
     "@angular/common": "^22.3.0",

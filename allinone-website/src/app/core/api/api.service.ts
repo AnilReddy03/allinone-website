@@ -2,11 +2,14 @@ import { HttpClient, HttpParams, HttpInterceptorFn } from '@angular/common/http'
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { accessToken } from '../../features/market/auth';
+import { API_BASE_URL } from './api-base-url.generated';
 import { Job, JobApplicant, JobMessage, UserProfile, WorkerRequest } from './api.types';
 
 export const apiAuthInterceptor: HttpInterceptorFn = (request, next) => {
   const token = accessToken();
-  const authorized = token ? request.clone({setHeaders: {Authorization: `Bearer ${token}`}}) : request;
+  const url = request.url.startsWith('/api/') ? `${API_BASE_URL}${request.url}` : request.url;
+  const apiRequest = url === request.url ? request : request.clone({url});
+  const authorized = token ? apiRequest.clone({setHeaders: {Authorization: `Bearer ${token}`}}) : apiRequest;
   return next(authorized);
 };
 
