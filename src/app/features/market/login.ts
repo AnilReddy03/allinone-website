@@ -1,34 +1,54 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { DEMO_OTP, accounts, signIn } from './auth';
+import { HttpErrorResponse } from '@angular/common/http';
+import { firstValueFrom } from 'rxjs';
+import { ApiService, AuthClientConfig } from '../../core/api/api.service';
+import { signIn } from './auth';
 
 @Component({ standalone: true, imports: [FormsModule, RouterLink], template: `
 <section class="section tinted"><div class="container market auth">
   <h1>Log in</h1>
-  <form (ngSubmit)="next()">
-    <label>Mobile number <input name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" [(ngModel)]="phone" [readonly]="sent()"></label>
-    @if (sent()) {
-      <label>6-digit OTP <input name="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" [(ngModel)]="otp"></label>
-      <p>Demo OTP: <strong>123456</strong>. No SMS is sent.</p>
-    }
+  <p>Use your mobile number and password.</p>
+  @if (config()?.demoLoginEnabled) {
+    <div class="notice"><strong>Demo login</strong><br>Mobile: {{config()?.demoPhone}}<br>Password: 123456<br>
+      <button type="button" (click)="useDemo()">Fill demo details</button></div>
+  }
+  <form (ngSubmit)="login()">
+    <label>Mobile number <input name="phone" type="tel" inputmode="numeric" autocomplete="username" maxlength="10" [(ngModel)]="phone"></label>
+    <label>Password <input name="password" type="password" autocomplete="current-password" maxlength="64" [(ngModel)]="password"></label>
     <p role="alert">{{error()}}</p>
-    <button class="btn btn-primary">{{ sent() ? 'Log in' : 'Get OTP' }}</button>
+    <button class="btn btn-primary" [disabled]="requesting()">{{ requesting() ? 'Logging in…' : 'Log in' }}</button>
   </form>
-  @if (sent()) { <button type="button" (click)="sent.set(false)">Change number</button> }
   <hr><p>Don’t have an account?</p>
   <a class="btn btn-outline" routerLink="/signup">Sign up</a>
 </div></section>` })
 export class LoginPage {
   private router = inject(Router);
-  phone = ''; otp = ''; sent = signal(false); error = signal('');
-  next() {
+  private readonly api = inject(ApiService);
+  phone = ''; password = ''; error = signal(''); requesting = signal(false);
+  config = signal<AuthClientConfig|null>(null);
+
+  constructor() {
+    // Without the config the form still works; only the demo hint is hidden.
+    this.api.authConfig().subscribe({ next: c => this.config.set(c), error: () => this.config.set(null) });
+  }
+
+  useDemo() { this.phone = this.config()?.demoPhone ?? ''; this.password = '123456'; }
+
+  async login() {
     this.error.set('');
-    const account = accounts()[this.phone];
-    if (!/^[6-9]\d{9}$/.test(this.phone)) this.error.set('Enter a 10-digit mobile number.');
-    else if (!account) this.error.set('No account for this number. Create one first.');
-    else if (!this.sent()) this.sent.set(true);
-    else if (this.otp !== DEMO_OTP) this.error.set('Wrong OTP. Use the demo OTP.');
-    else { signIn(account); this.router.navigateByUrl('/jobs'); }
+    if (this.requesting()) return;
+    if (!/^[6-9]\d{9}$/.test(this.phone) || !this.password) { this.error.set('Enter your 10-digit mobile number and password.'); return; }
+    this.requesting.set(true);
+    try {
+      const result = await firstValueFrom(this.api.login(this.phone, this.password));
+      signIn(result.user, result.accessToken);
+      this.router.navigateByUrl(sessionStorage.getItem('aio-voice-login-return') === '1' ? '/' : '/jobs');
+    } catch (error) {
+      this.error.set((error instanceof HttpErrorResponse && error.error?.detail) || 'Could not log in. Please try again.');
+    } finally {
+      this.requesting.set(false);
+    }
   }
 }

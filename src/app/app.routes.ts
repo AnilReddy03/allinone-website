@@ -15,6 +15,7 @@ export const routes: Routes = [
 {path:"coming-soon",data:{title:"Launch Updates"},loadComponent:()=>import('./features/coming-soon/page').then(m=>m.Page)},
 {path:"error",data:{title:"Error"},loadComponent:()=>import('./features/error/page').then(m=>m.Page)},
 {path:"jobs",data:{title:"Open Jobs"},loadComponent:()=>import('./features/market/jobs').then(m=>m.JobsPage)},
+{path:"my-work",canActivate:[loggedIn],data:{title:"My Work"},loadComponent:()=>import('./features/market/my-work').then(m=>m.MyWorkPage)},
 {path:"post",canActivate:[loggedIn],data:{title:"Post a Job"},loadComponent:()=>import('./features/market/post').then(m=>m.PostPage)},
 {path:"alerts",data:{title:"Job Alerts"},loadComponent:()=>import('./features/market/alerts').then(m=>m.AlertsPage)},
 {path:"login",data:{title:"Log In"},loadComponent:()=>import('./features/market/login').then(m=>m.LoginPage)},

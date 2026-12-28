@@ -1,12 +1,29 @@
 import { inject, signal } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
-import { load, save } from './store';
+import { UserProfile } from '../../core/api/api.types';
 
-// DEMO ONLY: fake OTP, accounts stay in this browser. Replace with a backend and SMS provider.
-export type User = { name: string; phone: string; area: string; lang: string; types: string[] };
-export const DEMO_OTP = '123456';
-export const accounts = () => load<Record<string, User>>('aio-accounts', {});
-export const user = signal<User | null>(load('aio-user', null));
-export function signIn(u: User) { save('aio-accounts', { ...accounts(), [u.phone]: u }); save('aio-user', u); user.set(u); }
-export function signOut() { save('aio-user', null); user.set(null); }
-export const loggedIn: CanActivateFn = () => user() ? true : inject(Router).createUrlTree(['/login']);
+export type User = UserProfile;
+const storedToken = sessionStorage.getItem('aio-access-token') ?? '';
+const storedUser = (() => {
+  try { return JSON.parse(sessionStorage.getItem('aio-user') ?? 'null') as User | null; }
+  catch { return null; }
+})();
+export const accessToken = signal(storedToken);
+export const user = signal<User | null>(storedToken ? storedUser : null);
+localStorage.removeItem('aio-access-token');
+localStorage.removeItem('aio-user');
+export function signIn(u: User, token: string) {
+  const resumeVoice = sessionStorage.getItem('aio-voice-login-return') === '1';
+  accessToken.set(token);
+  sessionStorage.setItem('aio-access-token', token);
+  sessionStorage.setItem('aio-user', JSON.stringify(u));
+  user.set(u);
+  try {
+    sessionStorage.removeItem('aio-voice-session');
+    sessionStorage.removeItem('aio-voice-draft');
+    if (resumeVoice) sessionStorage.setItem('aio-voice-login-fresh', '1');
+    else sessionStorage.removeItem('aio-voice-login-fresh');
+  } catch {}
+}
+export function signOut() { accessToken.set(''); sessionStorage.removeItem('aio-access-token'); sessionStorage.removeItem('aio-user'); user.set(null); }
+export const loggedIn: CanActivateFn = () => user() && accessToken() ? true : inject(Router).createUrlTree(['/login']);
