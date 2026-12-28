@@ -1,6 +1,6 @@
 {
   "folders": [
-    { "name": "AllInOne Angular UI", "path": "." },
+    { "name": "AllInOne Angular UI", "path": "allinone-website" },
     { "name": "AllInOne Spring Boot API", "path": "backend" }
   ],
   "settings": {
