@@ -3,9 +3,8 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "start": "ng serve --proxy-config proxy.conf.json",
-    "build": "ng build --configuration production",
-    "build:dev": "ng build --configuration development"
+    "start": "ng serve",
+    "build": "ng build --configuration production"
   },
   "dependencies": {
     "@angular/common": "^22.3.0",

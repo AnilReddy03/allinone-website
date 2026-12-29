@@ -1,0 +1,4 @@
+import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
+@Component({standalone:true,imports:[RouterLink],template:`<section class="section"><div class="container app-soon"><div><h1>Our mobile app is coming soon.</h1><p class="lead">Please stay tuned for our services. You will be able to download the app and use AllInOne on Android and iOS.</p><a class="btn btn-primary" routerLink="/">Back to home</a></div><div class="phones" role="img" aria-label="AllInOne Android and iOS apps, coming soon"><div class="phone"><div><b>AllInOne</b><span>Any lawful work<br>Owner 🤝 Worker</span><p>Coming soon</p></div><small>Android</small></div><div class="phone"><div><b>AllInOne</b><span>Any lawful work<br>Owner 🤝 Worker</span><p>Coming soon</p></div><small>iOS</small></div></div></div></section>`})
+export class Page {}

@@ -1,3 +1,4 @@
+<div class="soon-bar">Our mobile app is coming soon. Please stay tuned for our services.</div>
 <!-- All product capabilities below are planned; this is an informational brand site. -->
 <section class="home-hero" aria-labelledby="home-title">
   <div class="container hero-grid">
@@ -10,7 +11,9 @@
     </div>
     <div class="hero-art"><img src="/images/allinone-hero.webp" alt="Illustrated collage of delivery, home repairs, design, tutoring and collaborative digital work" width="1200" height="800" fetchpriority="high"><div class="floating-label">✳ Many skills. One vision.</div></div>
   </div>
-</section>
+<div class="container"><aio-trades/></div></section>
+<section class="section tinted"><div class="container"><div class="section-head"><h2>Unusual jobs are welcome too</h2><p>Got a task that doesn’t fit any usual list? If it is lawful, you can post it. <a routerLink="/jobs"><strong>Browse 100+ jobs</strong></a>. A few unusual ideas:</p></div><ul class="trades"><li><span aria-hidden="true">🧍</span>Queue stand-in</li><li><span aria-hidden="true">📱</span>Phone and app help for seniors</li><li><span aria-hidden="true">🪴</span>Plant care while you travel</li><li><span aria-hidden="true">🐕</span>Pet walking</li><li><span aria-hidden="true">🚶</span>Walking companion for elders</li><li><span aria-hidden="true">👵</span>Home-recipe teacher</li><li><span aria-hidden="true">📝</span>Form and letter writing help</li><li><span aria-hidden="true">🗺️</span>Local area guide</li><li><span aria-hidden="true">📸</span>Reel and photo partner</li><li><span aria-hidden="true">🗣️</span>Language practice partner</li><li><span aria-hidden="true">🎁</span>Gift wrapping and surprises</li><li><span aria-hidden="true">🗄️</span>Home organiser</li></ul></div></section>
+
 
 <section class="section" aria-labelledby="what-title"><div class="container"><div class="split intro-split"><div><span class="eyebrow">01 / THE IDEA</span><h2 id="what-title">One Platform.<br><em>Endless Possibilities.</em></h2></div><div><p class="large-copy">AllInOne is an upcoming universal work marketplace designed to bring different types of lawful work opportunities together. Whether someone needs assistance with an everyday task, a professional service or an online project, our vision is to make finding the right person simpler.</p><div class="highlight-list">@for (item of highlights; track item) {<div><span aria-hidden="true">✓</span>{{item}}</div>}</div></div></div></div></section>
 
@@ -38,4 +41,4 @@
 
 <section class="section" aria-labelledby="faq-title"><div class="container faq-layout"><div><span class="eyebrow">13 / GOOD TO KNOW</span><h2 id="faq-title">Frequently Asked Questions.</h2><p>Clear answers about the platform we're planning.</p><a routerLink="/faq" class="text-link">View all FAQs</a></div><div class="home-faq">@for (faq of faqs; track faq[0]; let i=$index) {<article class="faq-item"><h3><button type="button" [attr.aria-expanded]="openFaq() === i" [attr.aria-controls]="'faq-answer-'+i" (click)="toggleFaq(i)">{{faq[0]}}<span aria-hidden="true">{{openFaq() === i ? '−' : '+'}}</span></button></h3>@if (openFaq() === i) {<div [id]="'faq-answer-'+i" class="faq-answer"><p>{{faq[1]}}</p></div>}</article>}</div></div></section>
 
-<section class="cta-wrap" aria-labelledby="last-cta-title"><div class="container"><div class="cta-panel"><span class="eyebrow">14 / BE PART OF WHAT'S NEXT</span><h2 id="last-cta-title">Your Next Opportunity Starts With One Connection.</h2><p>Be part of the journey as we build a platform that brings people, work and skills together.</p><div class="actions"><a routerLink="/coming-soon" class="btn btn-white">Stay Connected</a><a routerLink="/about" class="btn btn-ghost">Explore AllInOne →</a></div></div></div></section>
+<section class="cta-wrap" aria-labelledby="last-cta-title"><div class="container"><div class="cta-panel"><span class="eyebrow">14 / BE PART OF WHAT'S NEXT</span><h2 id="last-cta-title">Your Next Opportunity Starts With One Connection.</h2><p>Be part of the journey as we build a platform that brings people, work and skills together.</p><div class="actions"><a routerLink="/login" class="btn btn-white">Get the app</a><a routerLink="/about" class="btn btn-ghost">Explore AllInOne →</a></div></div></div></section>
