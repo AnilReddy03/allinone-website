@@ -1,10 +1,10 @@
 import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Cards } from '../../shared/ui';
+import { Cards, Trades } from '../../shared/ui';
 
 @Component({
   standalone: true,
-  imports: [RouterLink, Cards],
+  imports: [RouterLink, Cards, Trades],
   templateUrl: './page.html',
   styleUrl: './page.scss',
 })
